@@ -1,92 +1,157 @@
-# Welcome to Your Miaoda Project
+# TheMealDB Explorer
 
-## Project Info
+A modern web application for exploring and discovering meal recipes from TheMealDB API. Built with React, TypeScript, and Tailwind CSS.
 
-## Project Directory
+## Features
 
-```
-├── README.md # Documentation
-├── components.json # Component library configuration
-├── eslint.config.js # ESLint configuration
-├── index.html # Entry file
-├── package.json # Package management
-├── postcss.config.js # PostCSS configuration
-├── public # Static resources directory
-│   ├── favicon.png # Icon
-│   └── images # Image resources
-├── src # Source code directory
-│   ├── App.tsx # Entry file
-│   ├── components # Components directory
-│   ├── context # Context directory
-│   ├── db # Database configuration directory
-│   ├── hooks # Common hooks directory
-│   ├── index.css # Global styles
-│   ├── layout # Layout directory
-│   ├── lib # Utility library directory
-│   ├── main.tsx # Entry file
-│   ├── routes.tsx # Routing configuration
-│   ├── pages # Pages directory
-│   ├── services # Database interaction directory
-│   ├── types # Type definitions directory
-├── tsconfig.app.json # TypeScript frontend configuration file
-├── tsconfig.json # TypeScript configuration file
-├── tsconfig.node.json # TypeScript Node.js configuration file
-└── vite.config.ts # Vite configuration file
-```
+- **Recipe Search**: Search for meals by name with real-time results
+- **Category Browser**: Browse meals by categories (Chicken, Vegan, Seafood, etc.)
+- **Random Meal Generator**: Get inspired with a random meal suggestion
+- **Detailed Recipe View**: View ingredients, cooking instructions, and video tutorials
+- **Responsive Design**: Optimized for both desktop and mobile devices
+- **Client-Side Caching**: Fast performance with intelligent caching mechanism
 
 ## Tech Stack
 
-Vite, TypeScript, React, Supabase
+- **Frontend**: React 18 + TypeScript
+- **Build Tool**: Vite
+- **Styling**: Tailwind CSS + shadcn/ui components
+- **API**: TheMealDB API
+- **HTTP Client**: Axios
+- **Routing**: React Router v7
+- **UI Components**: shadcn/ui (Radix UI primitives)
+- **Icons**: Lucide React
 
-## Development Guidelines
-
-### How to edit code locally?
-
-You can choose [VSCode](https://code.visualstudio.com/Download) or any IDE you prefer. The only requirement is to have Node.js and npm installed.
-
-### Environment Requirements
-
-```
-# Node.js ≥ 20
-# npm ≥ 10
-Example:
-# node -v   # v20.18.3
-# npm -v    # 10.8.2
-```
-
-### Installing Node.js on Windows
+## Project Structure
 
 ```
-# Step 1: Visit the Node.js official website: https://nodejs.org/, click download. The website will automatically suggest a suitable version (32-bit or 64-bit) for your system.
-# Step 2: Run the installer: Double-click the downloaded installer to run it.
-# Step 3: Complete the installation: Follow the installation wizard to complete the process.
-# Step 4: Verify installation: Open Command Prompt (cmd) or your IDE terminal, and type `node -v` and `npm -v` to check if Node.js and npm are installed correctly.
+├── src
+│   ├── components
+│   │   ├── meals          # Meal-related components
+│   │   │   ├── SearchBar.tsx
+│   │   │   ├── CategoryFilter.tsx
+│   │   │   ├── MealCard.tsx
+│   │   │   ├── MealGrid.tsx
+│   │   │   └── MealDetail.tsx
+│   │   └── ui             # shadcn/ui components
+│   ├── pages
+│   │   ├── Home.tsx       # Main page with search and browse
+│   │   └── MealDetailPage.tsx  # Recipe detail page
+│   ├── services
+│   │   └── mealdb.ts      # API service with caching
+│   ├── types
+│   │   └── index.ts       # TypeScript type definitions
+│   ├── App.tsx
+│   ├── routes.tsx
+│   └── index.css          # Global styles and design system
 ```
 
-### Installing Node.js on macOS
+## Getting Started
 
-```
-# Step 1: Using Homebrew (Recommended method): Open Terminal. Type the command `brew install node` and press Enter. If Homebrew is not installed, you need to install it first by running the following command in Terminal:
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-Alternatively, use the official installer: Visit the Node.js official website. Download the macOS .pkg installer. Open the downloaded .pkg file and follow the prompts to complete the installation.
-# Step 2: Verify installation: Open Command Prompt (cmd) or your IDE terminal, and type `node -v` and `npm -v` to check if Node.js and npm are installed correctly.
-```
+### Prerequisites
 
-### After installation, follow these steps:
+- Node.js ≥ 20
+- npm ≥ 10
 
-```
-# Step 1: Download the code package
-# Step 2: Extract the code package
-# Step 3: Open the code package with your IDE and navigate into the code directory
-# Step 4: In the IDE terminal, run the command to install dependencies: npm i
-# Step 5: In the IDE terminal, run the command to start the development server: npm run dev -- --host 127.0.0.1
-# Step 6: if step 5 failed, try this command to start the development server: npx vite --host 127.0.0.1
+### Installation
+
+1. Clone the repository or download the code package
+2. Extract the code package (if downloaded as zip)
+3. Open the project in your IDE
+4. Install dependencies:
+
+```bash
+npm install
 ```
 
-### How to develop backend services?
+### Development
 
-Configure environment variables and install relevant dependencies.If you need to use a database, please use the official version of Supabase.
+Start the development server:
+
+```bash
+npm run dev -- --host 127.0.0.1
+```
+
+Or alternatively:
+
+```bash
+npx vite --host 127.0.0.1
+```
+
+The application will be available at `http://127.0.0.1:5173`
+
+### Build
+
+Build the application for production:
+
+```bash
+npm run build
+```
+
+### Lint
+
+Check code quality:
+
+```bash
+npm run lint
+```
+
+## API Integration
+
+This application uses TheMealDB API (https://www.themealdb.com/api.php) with the following endpoints:
+
+- Search meals by name: `/search.php?s={name}`
+- Get meal by ID: `/lookup.php?i={id}`
+- Get random meal: `/random.php`
+- List all categories: `/categories.php`
+- Filter by category: `/filter.php?c={category}`
+
+The API service includes:
+- **Client-side caching**: Responses are cached for 5 minutes
+- **Cache size limit**: Maximum 100 cached entries
+- **Automatic cache cleanup**: LRU (Least Recently Used) eviction
+
+## Design System
+
+The application uses a warm, food-themed color palette:
+
+- **Primary**: Orange (#FF6B35 / HSL 14 100% 60%) - Appetizing and energetic
+- **Background**: Cream (#FFF8E7 / HSL 44 100% 96%) - Soft and inviting
+- **Foreground**: Charcoal (#2C3E50 / HSL 210 22% 22%) - Clear and readable
+
+Custom utility classes:
+- `.card-shadow`: Subtle shadow effect (0 2px 8px rgba(0,0,0,0.1))
+- `.card-hover`: Smooth hover animation with lift effect
+
+## Features in Detail
+
+### Home Page
+- Sticky header with search bar and category filters
+- "I'm Feeling Hungry" button for random meal discovery
+- Grid layout of meal cards with images and badges
+- Responsive design adapting to different screen sizes
+
+### Recipe Detail Page
+- Large recipe image
+- Ingredient list with measurements
+- Step-by-step cooking instructions
+- Embedded YouTube video tutorial (when available)
+- Category and area badges
+- Back navigation to home page
+
+### Performance Optimizations
+- Lazy loading of images
+- Client-side caching to reduce API calls
+- Skeleton loading states for better UX
+- Efficient re-rendering with React hooks
+
+## Browser Support
+
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
 
 ## Learn More
 
-You can also check the help documentation: Download and Building the app（ [https://intl.cloud.baidu.com/en/doc/MIAODA/s/download-and-building-the-app-en](https://intl.cloud.baidu.com/en/doc/MIAODA/s/download-and-building-the-app-en)）to learn more detailed content.
+For more detailed information about development and deployment, check the help documentation: [Download and Building the app](https://intl.cloud.baidu.com/en/doc/MIAODA/s/download-and-building-the-app-en)
